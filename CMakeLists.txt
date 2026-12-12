@@ -6,17 +6,6 @@ project(Sample
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/SDL" EXCLUDE_FROM_ALL)
 
-
-find_package(Patch)
-if(NOT ${Patch_FOUND})
-  message(FATAL_ERROR "Patch command is not found.")
-  message(FATAL_ERROR "You need to apply patches manually.")
-endif()
-## requestFullscreen 対策
-execute_process(
-  COMMAND ${Patch_EXECUTABLE} -p1 -i "${CMAKE_CURRENT_SOURCE_DIR}/patch/fix_setter_error.patch"
-)
-
 add_executable(Sample)
 set_target_properties(Sample PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/public"
