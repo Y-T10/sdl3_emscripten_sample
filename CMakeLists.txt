@@ -4,6 +4,7 @@ project(Sample
     LANGUAGES CXX
 )
 
+set(BUILD_SHARED_LIBS OFF)
 add_subdirectory("${CMAKE_SOURCE_DIR}/SDL" EXCLUDE_FROM_ALL)
 
 add_executable(Sample)
