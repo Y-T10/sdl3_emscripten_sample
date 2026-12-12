@@ -24,6 +24,16 @@ set_target_properties(Sample PROPERTIES
   SUFFIX ".html"
 )
 
+target_compile_options(Sample PRIVATE -Wall -O2)
+target_compile_features(Sample PRIVATE cxx_std_23)
+target_link_options(Sample PRIVATE
+  --shell-file=${CMAKE_CURRENT_SOURCE_DIR}/shell_template.html
+  -sEXPORT_ES6 -sMODULARIZE -sEXPORT_NAME="Sample"
+  -sENVIRONMENT=['web']
+  -sEXIT_RUNTIME=1
+  -flto
+)
+
 target_sources(Sample PRIVATE main.cpp)
 target_link_libraries(Sample PRIVATE SDL3::SDL3)
 set_target_properties(Sample PROPERTIES
@@ -38,14 +48,3 @@ add_custom_target(
   VERBATIM
 )
 add_dependencies(Sample LinkFiles)
-
-target_compile_options(Sample PRIVATE -Wall -O2)
-target_compile_features(Sample PRIVATE cxx_std_23)
-target_link_options(Sample PRIVATE
-  --shell-file=${CMAKE_CURRENT_SOURCE_DIR}/shell_template.html
-  -sEXPORT_ES6 -sMODULARIZE -sEXPORT_NAME="Sample"
-  -sENVIRONMENT=['web']
-  -flto
-  -sEXIT_RUNTIME=1
-)
-
