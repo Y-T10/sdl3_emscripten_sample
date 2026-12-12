@@ -31,9 +31,9 @@ set_target_properties(Sample PROPERTIES
 add_custom_target(
   LinkFiles ALL
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    "${CMAKE_CURRENT_SOURCE_DIR}/Sample.css"
+    "${CMAKE_CURRENT_SOURCE_DIR}/style.css"
     "$<TARGET_FILE_DIR:Sample>"
-  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Sample.css"
+  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/style.css"
   VERBATIM
 )
 add_dependencies(Sample LinkFiles)
