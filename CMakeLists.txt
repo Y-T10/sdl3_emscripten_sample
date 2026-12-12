@@ -18,10 +18,10 @@ execute_process(
 )
 
 add_executable(Sample)
-set_target_properties(Sample PROPERTIES SUFFIX ".html")
 set_target_properties(Sample PROPERTIES
-  RUNTIME_OUTPUT_DIRECTORY
-  "${CMAKE_CURRENT_SOURCE_DIR}/public"
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/public"
+  RUNTIME_OUTPUT_NAME "index"
+  SUFFIX ".html"
 )
 
 target_sources(Sample PRIVATE main.cpp)
@@ -49,10 +49,3 @@ target_link_options(Sample PRIVATE
   -sEXIT_RUNTIME=1
 )
 
-add_custom_command(
-  TARGET Sample POST_BUILD
-  COMMAND 
-    ${CMAKE_COMMAND} -E rename
-    "${CMAKE_CURRENT_SOURCE_DIR}/public/Sample.html"
-    "${CMAKE_CURRENT_SOURCE_DIR}/public/index.html"
-)
