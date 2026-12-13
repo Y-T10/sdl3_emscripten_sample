@@ -14,7 +14,7 @@ target_compile_options(SamplePage PRIVATE -Wall -O2)
 target_compile_features(SamplePage PRIVATE cxx_std_23)
 target_link_options(SamplePage PRIVATE
   --shell-file=${CMAKE_CURRENT_SOURCE_DIR}/shell_template.html
-  -sEXPORT_ES6 -sMODULARIZE -sEXPORT_NAME="Sample"
+   -sEXPORT_ES6 -sMODULARIZE
   -sENVIRONMENT=['web']
   -sEXIT_RUNTIME=1
   -flto
