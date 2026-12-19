@@ -39,25 +39,25 @@ struct Box {
     center(pos),
     vec(InitVector()){};
 
-    void update(const SDL_Point& size, const float intervalNS) noexcept {
+    void update(const SDL_FPoint& s, const float inter) noexcept {
         if (center.x <= SemiLength) {
             center.x = SemiLength;
             vec.x = -1 * vec.x;
         }
-        if (center.x > (size.x - SemiLength)) {
-            center.x = size.x - SemiLength;
+        if (center.x > (s.x - SemiLength)) {
+            center.x = s.x - SemiLength;
             vec.x = -1 * vec.x;
         }
         if (center.y <= SemiLength) {
             center.y = SemiLength;
             vec.y = -1 * vec.y;
         }
-        if (center.y > (size.y - SemiLength)) {
-            center.y = size.y - SemiLength;
+        if (center.y > (s.y - SemiLength)) {
+            center.y = s.y - SemiLength;
             vec.y = -1 * vec.y;
         }
 
-        const auto Interval = intervalNS / SDL_NS_PER_SECOND;
+        const auto Interval = inter / SDL_NS_PER_SECOND;
         center.x += vec.x * Interval;
         center.y += vec.y * Interval;
     }
