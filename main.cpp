@@ -91,22 +91,18 @@ struct Box {
     }
 };
 
-// レンダラーのサイズを取得する
-SDL_FPoint GetRenderSize(const renderer_ptr& render) noexcept {
-    if (!render) {
-        return {0.0f, 0.0f};
-    }
-    if (SDL_Point size = {}; SDL_GetRenderOutputSize(render.get(), &size.x, &size.y)) {
-        return {.x = static_cast<float>(size.x), .y = static_cast<float>(size.y)};
-    }
-    return {0.0f, 0.0f};
-};
-
 void MainLoop() {
     // レンダラのサイズを保持する
-    static auto canvasSize = GetRenderSize(context);
+    static auto canvasSize = []() {
+        SDL_Point size = {};
+        SDL_GetRenderOutputSize(context.get(), &size.x, &size.y);
+        return size;
+    }();
     // 図形オブジェクト
-    static auto fig = Box(SDL_FPoint{ .x = canvasSize.x / 2, .y = canvasSize.y / 2});
+    static auto fig = Box(SDL_FPoint{
+        .x = static_cast<float>(canvasSize.x)/2,
+        .y = static_cast<float>(canvasSize.y)/2
+    });
     // メインループの最終経過時刻
     static auto lastTimeNS = SDL_GetTicksNS();
 
@@ -124,7 +120,7 @@ void MainLoop() {
     for (SDL_Event event = {}; SDL_PollEvent(&event);) {
         if (event.type == SDL_EVENT_WINDOW_RESIZED) {
             // キャンバスサイズを更新する
-            canvasSize = GetRenderSize(context);
+            SDL_GetRenderOutputSize(context.get(), &canvasSize.x, &canvasSize.y);
             continue;
         }
     }

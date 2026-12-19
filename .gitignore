@@ -1,7 +1,8 @@
 ## ビルド関係
 *build*/
 CMakeUserPresets.json
-public/
+/public/*
+!/public/style.css
 
 ## clangd 関係
 .cache/
